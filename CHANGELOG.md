@@ -4,7 +4,7 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [3.3.1] - 2026-12-15
 ### Security
-- Upgraded `jackson-dataformat-yaml` from 2.18.2 to 2.21.2 in Gradle and Maven (supersedes Snyk PRs #69, #74, #75, #76, #77, #80)
+- Upgraded `jackson-dataformat-yaml` from 2.18.2 to 2.21.10 in Gradle and Maven (supersedes Snyk PRs #69, #74, #75, #76, #77, #80)
 - Upgraded `snowflake-jdbc` from 3.28.0 to 4.0.2 in Gradle and Maven (supersedes Snyk PR #73)
 
 ## [3.3.0] - 2026-09-30
