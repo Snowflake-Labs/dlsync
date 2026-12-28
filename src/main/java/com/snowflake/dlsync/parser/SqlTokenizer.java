@@ -52,6 +52,8 @@ public class SqlTokenizer {
 
     public static List<Migration> parseMigrationScripts(String content) {
         List<Migration> migrations = new ArrayList<>();
+        // MIGRATION_REGEX only knows "\n", and the script hash must not depend on the checkout's line endings
+        content = content.replace("\r\n", "\n");
 
         Pattern pattern = Pattern.compile(MIGRATION_REGEX);
 
