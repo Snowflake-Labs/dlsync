@@ -67,6 +67,22 @@ class SqlTokenizerTest {
         assertIterableEquals(expected, actual, "Test failed for parsing basic migration script.");
     }
     @Test
+    void parseMigrationScriptsWithWindowsLineEndings() {
+        String content = "---version: 0, author: DlSync\n" +
+                "create or replace table db1.schema1.table1(\n id integer\n);\n" +
+                "---rollback: drop table if exists db1.schema1.table1;\n" +
+                "---verify: select * from db1.schema1.table1;\n\n" +
+                "---version: 1\n" +
+                "alter table db1.schema1.table1 add column name varchar;\n";
+
+        List<Migration> expected = SqlTokenizer.parseMigrationScripts(content);
+        List<Migration> actual = SqlTokenizer.parseMigrationScripts(content.replace("\n", "\r\n"));
+
+        assertEquals(2, actual.size());
+        assertIterableEquals(expected, actual, "Line endings should not change the parsed migrations.");
+    }
+
+    @Test
     void parseMigrationScriptsEmptyVerifyAndRollbackTest() {
         String content = "---version:0, author: junit\n"+
                 "create or replace table (id integer, key varchar, value varchar);\n"+
