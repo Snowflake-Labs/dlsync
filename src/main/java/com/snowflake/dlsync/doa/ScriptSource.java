@@ -155,10 +155,11 @@ public class ScriptSource {
 
     public TestScript getTestScript(Script script) throws IOException {
         String objectName = script.getObjectName() + "_TEST";
-        String testScriptPath = script.getScriptPath().replace(".SQL", "_TEST.SQL");
-        testScriptPath = testScriptPath.replaceAll("^" + mainScriptDir, testScriptDir);
-        File file = Path.of(testScriptPath).toFile();
-        if(file.exists()) {
+        Path relativeScriptPath = Path.of(mainScriptDir).relativize(Path.of(script.getScriptPath()));
+        File testDirectory = Path.of(testScriptDir).resolve(relativeScriptPath).getParent().toFile();
+        File[] testFiles = testDirectory.listFiles((dir, name) -> name.equalsIgnoreCase(objectName + ".SQL"));
+        if(testFiles != null && testFiles.length > 0) {
+            File file = testFiles[0];
             log.info("Test script file found: {}", file.getPath());
             String content = Files.readString(file.toPath());
             TestScript testScript = ScriptFactory.getTestScript(file.getPath(), objectName, content, script);

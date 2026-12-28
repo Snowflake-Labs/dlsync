@@ -2,6 +2,10 @@
 
 This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+### Fixed
+- Fixed unit test scripts being ignored when the script files use a lowercase `.sql` extension
+
 ## [3.3.0] - 2026-09-30
 ### Added
 - Workload Identity Federation (WIF) JDBC auth: pass `token` and `workloadIdentityProvider` through to Snowflake JDBC
